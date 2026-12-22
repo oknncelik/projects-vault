@@ -31,3 +31,8 @@ Bu depo tüm projeler için kullanılan ortak **Obsidian** bilgi ve dokümantasy
 - Kullanıcı açıkça istemedikçe mevcut notları silme veya toplu olarak üzerine yazma.
 - `.obsidian/` klasöründeki kullanıcı ayar dosyalarına dokunma.
 - Aksi belirtilmedikçe dokümanları temiz ve anlaşılır **Türkçe** olarak yaz (kod, teknik terimler ve API isimleri orijinal kalabilir).
+
+## 5. Git ve Otomatik Push
+- Bu kasada yapılan not ve doküman değişiklikleri için **PR veya ayrı branch açma**.
+- Değişiklikleri tamamladıktan sonra doğrudan varsayılan ana dala (`main`) commit edip GitHub'a otomatik push et.
+- Yerel `git push` kimlik bilgisi isterse (`GIT_TERMINAL_PROMPT=0`) `gh api` üzerinden doğrudan `main` dalını güncelle ve yerel kopyayı `origin/main` ile eşitle.
