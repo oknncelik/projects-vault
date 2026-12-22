@@ -32,7 +32,8 @@ Bu depo tüm projeler için kullanılan ortak **Obsidian** bilgi ve dokümantasy
 - `.obsidian/` klasöründeki kullanıcı ayar dosyalarına dokunma.
 - Aksi belirtilmedikçe dokümanları temiz ve anlaşılır **Türkçe** olarak yaz (kod, teknik terimler ve API isimleri orijinal kalabilir).
 
-## 5. Git ve Otomatik Push
-- Bu kasada yapılan not ve doküman değişiklikleri için **PR veya ayrı branch açma**.
-- Değişiklikleri tamamladıktan sonra doğrudan varsayılan ana dala (`main`) commit edip GitHub'a otomatik push et.
-- Yerel `git push` kimlik bilgisi isterse (`GIT_TERMINAL_PROMPT=0`) `gh api` üzerinden doğrudan `main` dalını güncelle ve yerel kopyayı `origin/main` ile eşitle.
+## 5. Git, Proaktif Güncelleme ve Otomatik Push
+- Herhangi bir projede mimari, kurulum, API, veritabanı, önemli özellik veya teknik karar değişikliği yapıldığında ilgili projenin bu kasadaki notlarını da proaktif olarak güncel tut.
+- Kasada düzenleme yapmadan önce `origin/main` ile senkronize ol; başka cihazdan yapılan not değişikliklerini ezme.
+- Bu kasada yapılan **her** güncelleme için **PR veya ayrı branch açmadan**, bekletmeden doğrudan `main` dalına commit edip GitHub'a otomatik push et.
+- Yerel `git push` kimlik bilgisi isterse (`GIT_TERMINAL_PROMPT=0`) `gh api` üzerinden doğrudan `main` dalını güncelle ve yerel kopyayı `origin/main` ile eşitle ki kullanıcı ne zaman çekse en güncel halini alsın.
