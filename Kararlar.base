@@ -1,0 +1,33 @@
+filters:
+  and:
+    - file.hasTag("adr")
+    - 'file.ext == "md"'
+    - not:
+        - file.inFolder("03 - Şablonlar")
+
+formulas:
+  karar_durumu: 'if(durum == "kabul-edildi", "✅ Kabul Edildi", if(durum == "onerildi", "📝 Önerildi", if(durum == "gecersiz", "🚫 Geçersiz", if(durum == "degistirildi", "🔁 Değiştirildi", "⚪ Belirsiz"))))'
+
+properties:
+  note.proje:
+    displayName: "Proje"
+  note.durum:
+    displayName: "Durum"
+  note.olusturma_tarihi:
+    displayName: "Tarih"
+  formula.karar_durumu:
+    displayName: "Karar Durumu"
+
+views:
+  - type: table
+    name: "Tüm Kararlar"
+    sort:
+      - property: olusturma_tarihi
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - proje
+      - formula.karar_durumu
+      - olusturma_tarihi

@@ -1,0 +1,76 @@
+filters:
+  and:
+    - file.hasTag("proje")
+    - 'file.ext == "md"'
+    - not:
+        - file.inFolder("03 - Şablonlar")
+
+formulas:
+  durum_etiketi: 'if(durum == "aktif", "🟢 Aktif", if(durum == "planlaniyor", "🔵 Planlanıyor", if(durum == "beklemede", "🟡 Beklemede", if(durum == "tamamlandi", "✅ Tamamlandı", if(durum == "arsivlendi", "📦 Arşivlendi", "⚪ Belirsiz")))))'
+  oncelik_etiketi: 'if(oncelik == "yuksek", "🔴 Yüksek", if(oncelik == "orta", "🟡 Orta", if(oncelik == "dusuk", "🟢 Düşük", "-")))'
+
+properties:
+  note.durum:
+    displayName: "Durum"
+  note.oncelik:
+    displayName: "Öncelik"
+  note.teknolojiler:
+    displayName: "Teknolojiler"
+  note.repo:
+    displayName: "GitHub Repo"
+  note.guncelleme_tarihi:
+    displayName: "Son Güncelleme"
+  formula.durum_etiketi:
+    displayName: "Durum"
+  formula.oncelik_etiketi:
+    displayName: "Öncelik"
+
+views:
+  - type: table
+    name: "Aktif Projeler"
+    filters:
+      and:
+        - 'durum == "aktif" || durum == "planlaniyor"'
+    sort:
+      - property: guncelleme_tarihi
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - formula.durum_etiketi
+      - formula.oncelik_etiketi
+      - teknolojiler
+      - repo
+      - guncelleme_tarihi
+
+  - type: table
+    name: "Tüm Projeler"
+    sort:
+      - property: durum
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - formula.durum_etiketi
+      - formula.oncelik_etiketi
+      - teknolojiler
+      - repo
+      - guncelleme_tarihi
+
+  - type: kanban
+    name: "Proje Panosu"
+    groupBy:
+      property: note.durum
+      direction: ASC
+    groupOrder:
+      - planlaniyor
+      - aktif
+      - beklemede
+      - tamamlandi
+      - arsivlendi
+    order:
+      - file.name
+      - formula.oncelik_etiketi
+      - teknolojiler

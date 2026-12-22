@@ -1,0 +1,19 @@
+# Obsidian volatile workspace & cache files (prevent desktop/mobile merge conflicts)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspace
+.obsidian/cache
+.obsidian/graph.json
+.trash/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets & local env files (never commit to a public vault!)
+.env
+.env.*
+*.pem
+*.key
+secrets/
